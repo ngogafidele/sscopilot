@@ -12,7 +12,7 @@
 | Validation | Zod | API payload validation |
 | Authentication | JWT cookie, bcrypt, custom auth/session helpers | Login, idle expiry, step-up verification, route protection |
 | Documents | PDFKit | Invoices, proformas, catalogs, statements, management reports, financial statements |
-| Email | Resend-compatible password reset helper | Password reset emails |
+| Email | Nodemailer over Gmail SMTP | Admin password reset emails |
 
 ---
 

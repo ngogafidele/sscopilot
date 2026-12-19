@@ -17,6 +17,7 @@ import { type FormEvent, Suspense, useState, useTransition } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { IdleNotice } from "@/components/auth/idle-notice"
+import { ForgotPasswordDialog } from "@/components/auth/forgot-password-dialog"
 
 export default function Home() {
   const router = useRouter()
@@ -46,7 +47,7 @@ export default function Home() {
 
         router.push("/home")
         router.refresh()
-      } catch (error) {
+      } catch {
         setMessage("Network error. Check your connection and try again.")
       }
     })
@@ -157,11 +158,15 @@ export default function Home() {
                 />
               </div>
             </label>
-            <label className="block space-y-2 text-sm font-medium text-foreground">
-              Password
+            <div className="space-y-2 text-sm font-medium text-foreground">
+              <div className="flex flex-wrap items-center justify-between gap-x-3">
+                <label htmlFor="login-password">Password</label>
+                <ForgotPasswordDialog loginEmail={email} />
+              </div>
               <div className="relative">
                 <LockKeyhole className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
+                  id="login-password"
                   className="h-11 pl-9 pr-11"
                   placeholder="Enter your password"
                   value={password}
@@ -184,7 +189,7 @@ export default function Home() {
                   )}
                 </button>
               </div>
-            </label>
+            </div>
 
             <Button
               className="h-11 w-full bg-[var(--brand-black)] text-white hover:bg-[var(--brand-black)]/90"

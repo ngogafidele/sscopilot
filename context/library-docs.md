@@ -156,9 +156,9 @@ Usage:
 
 ---
 
-## Resend Email
+## Gmail SMTP and Nodemailer
 
-The password reset helper in `lib/email/password-reset.ts` sends reset emails when `RESEND_API_KEY`, `APP_URL`, and `PASSWORD_RESET_EMAIL_FROM` are configured.
+The server helper in `lib/email/password-reset.ts` uses the Nodemailer Gmail preset with `GMAIL_USER` and `GMAIL_APP_PASSWORD`. The sender is the authenticated Gmail account. The forgot-password route uses Next.js `after` for the admin lookup and email delivery.
 
 Rules:
 

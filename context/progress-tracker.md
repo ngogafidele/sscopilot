@@ -15,6 +15,7 @@ Update this file after meaningful feature work. It should let the next agent see
 ## Implemented
 
 - [x] Login, setup admin, logout, password reset, and password re-verification
+- [x] Admin recovery from the sign-in dialog through Gmail SMTP and Nodemailer. Configure server credentials and production `APP_URL` as described in README.md.
 - [x] JWT session cookie, idle timeout refresh, current-user validation, and lapsed logout recording
 - [x] Strict admin gate for `/dashboard`, `/reports`, `/financial-statements`, and matching API paths
 - [x] Authenticated app shell with role-aware sidebar, loan notifications, user badge, logout, and admin store switcher (hidden while only one store exists)

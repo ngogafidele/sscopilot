@@ -43,7 +43,7 @@ Pattern notes: Navigation is role-aware and icon-led. Admins get users, stock ad
 
 ## Auth Screens
 
-Files: `app/page.tsx`, `app/setup-admin/page.tsx`, `app/reset-password/page.tsx`, `app/verify/page.tsx`, `app/globals.css`
+Files: `app/page.tsx`, `components/auth/forgot-password-dialog.tsx`, `app/setup-admin/page.tsx`, `app/reset-password/page.tsx`, `app/verify/page.tsx`, `app/globals.css`
 
 | Property | Pattern |
 | --- | --- |

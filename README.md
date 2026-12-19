@@ -108,9 +108,31 @@ application reads:
 | --- | --- | --- |
 | `MONGODB_URI` | Yes | MongoDB connection string |
 | `JWT_SECRET` | Yes | Signs authentication sessions |
-| `APP_URL` | Production password reset | Public base URL used in reset links |
-| `RESEND_API_KEY` | Password reset email delivery | Resend API credential |
-| `PASSWORD_RESET_EMAIL_FROM` | Password reset email delivery | Sender address |
+| `APP_URL` | Production password reset | Public HTTPS base URL for reset links |
+| `GMAIL_USER` | Password reset email delivery | Gmail address used to sign in to SMTP and send mail |
+| `GMAIL_APP_PASSWORD` | Password reset email delivery | Google app password for that account |
+
+### Admin password recovery
+
+Enable 2-Step Verification for the sending Gmail account, then generate a
+[Google app password](https://myaccount.google.com/apppasswords) for this app.
+If your account does not offer app passwords, see
+[Google's eligibility guidance](https://support.google.com/accounts/answer/185833).
+Keep the credentials in the ignored `.env.local` file and your hosting
+provider's server environment. Never use your normal Google password here.
+
+```dotenv
+GMAIL_USER=youraccount@gmail.com
+GMAIL_APP_PASSWORD=
+APP_URL=http://localhost:3000
+```
+
+Fill in the app password, restart the server, and select **Forgot password?**
+on the sign-in screen. Use the email of an active administrator. The link
+expires after 30 minutes and can be used once. Requests return the same
+confirmation for unknown addresses. Check server logs for SMTP errors if
+delivery fails. For production, set `APP_URL` to the public HTTPS address
+of the deployed app and allow outbound SMTP over TLS on port 465.
 
 ## Development
 
